@@ -43,6 +43,31 @@ afterEach(() => {
 })
 
 describe('Voyage Home UI routes', () => {
+  it('renders featured promo links on the home page', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('heading', { name: 'Featured links' })).toBeTruthy()
+
+    const promoCards = [
+      ['Dog Weave', 'https://www.dogweave.com/'],
+      ['Ideal Match AI', 'https://www.idealmatchai.com/'],
+      ['Trump Derangement Syndrome', 'https://tds.policyclown.com'],
+      ['UFO Files Watch', 'https://ufofileswatch.com/'],
+    ] as const
+
+    promoCards.forEach(([title, href]) => {
+      const titleNode = screen.getByText(title)
+      const link = titleNode.closest('a')
+
+      expect(link).toBeTruthy()
+      expect(link?.getAttribute('href')).toBe(href)
+    })
+  })
+
   it('renders Voyage Home how-to page at route', () => {
     render(
       <MemoryRouter initialEntries={['/games/voyage-home/how-to-play']}>

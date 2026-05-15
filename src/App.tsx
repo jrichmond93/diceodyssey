@@ -82,6 +82,33 @@ const SHOW_DEBUG_CONTROLS = /^(1|true)$/i.test(import.meta.env.VITE_SHOW_DEBUG_C
 const SITE_ORIGIN = 'https://diceodysseys.com'
 const DEFAULT_SOCIAL_IMAGE_PATH = '/assets/branding/dice-odyssey-logo.png'
 
+const HOME_PROMO_CARDS = [
+  {
+    title: 'Dog Weave',
+    href: 'https://www.dogweave.com/',
+    description:
+      'Interactive simulator where you can combine different breeds of dog, predict trait blends, and explore multi-generation outcomes.',
+  },
+  {
+    title: 'Ideal Match AI',
+    href: 'https://www.idealmatchai.com/',
+    description:
+      'AI-powered platform that helps users generate a romantic match based on their personalized profile in minutes.',
+  },
+  {
+    title: 'Trump Derangement Syndrome',
+    href: 'https://tds.policyclown.com',
+    description:
+      'Cultural and rhetorical term used to describe commentary or reactions to Donald Trump that are disproportionate, hysterical, or factually unmoored.',
+  },
+  {
+    title: 'UFO Files Watch',
+    href: 'https://ufofileswatch.com/',
+    description:
+      'Public records tracker for government UFO and UAP disclosures, built for reliable, well-organized access to official documents without speculation.',
+  },
+] as const
+
 interface SeoMeta {
   title: string
   description: string
@@ -4644,6 +4671,33 @@ function App() {
               </article>
             </aside>
           </div>
+          <section className="mt-4 rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-lg font-semibold text-cyan-100">Featured links</h2>
+              <p className="text-sm text-slate-400">A few outside projects worth a look.</p>
+            </div>
+            <div className="mt-3 grid gap-3 lg:grid-cols-4">
+              {HOME_PROMO_CARDS.map((card) => (
+                <a
+                  key={card.title}
+                  href={card.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex h-full flex-col rounded-xl border border-slate-700 bg-gradient-to-b from-slate-900/90 to-slate-950/90 p-4 text-left transition-transform duration-200 hover:-translate-y-0.5 hover:border-cyan-400/70 hover:shadow-lg hover:shadow-cyan-950/20"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-base font-semibold text-slate-50 group-hover:text-cyan-100">
+                      {card.title}
+                    </h3>
+                    <span className="rounded-full border border-cyan-500/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-200">
+                      Visit
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">{card.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
           </div>
         </div>
         <AppFooter />
