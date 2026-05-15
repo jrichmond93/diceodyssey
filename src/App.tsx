@@ -99,7 +99,7 @@ const HOME_PROMO_CARDS = [
     title: 'Trump Derangement Syndrome',
     href: 'https://tds.policyclown.com',
     description:
-      'Cultural and rhetorical term used to describe commentary or reactions to Donald Trump that are disproportionate, hysterical, or factually unmoored.',
+      'Commentary or reactions to Donald Trump that are disproportionate, hysterical, or factually unmoored.',
   },
   {
     title: 'UFO Files Watch',
