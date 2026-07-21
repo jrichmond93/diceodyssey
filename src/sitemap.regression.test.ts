@@ -12,6 +12,7 @@ describe('sitemap regression coverage', () => {
     const requiredUrls = [
       'https://diceodysseys.com/how-to-play',
       'https://diceodysseys.com/odyssey',
+      'https://diceodysseys.com/the-odyssey',
       'https://diceodysseys.com/odyssey/apologoi',
       'https://diceodysseys.com/odyssey/lotus-eaters',
       'https://diceodysseys.com/odyssey/cyclops-polyphemus',

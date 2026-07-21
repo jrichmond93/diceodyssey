@@ -19,6 +19,7 @@ import { LegalPage } from './pages/LegalPage'
 import { LotusEatersPage } from './pages/LotusEatersPage'
 import { CircesIslandPage } from './pages/CircesIslandPage'
 import { UnderworldTiresiasPage } from './pages/UnderworldTiresiasPage'
+import { TheOdysseyPage } from './pages/TheOdysseyPage'
 import { SirensScyllaCharybdisPage } from './pages/SirensScyllaCharybdisPage'
 import { ReturnToIthacaPage } from './pages/ReturnToIthacaPage'
 import { OpponentBioPage } from './pages/OpponentBioPage'
@@ -422,6 +423,7 @@ function App() {
   const isVoyageHomeHowToPlayPath = pathname === '/games/voyage-home/how-to-play'
   const isMythicRevealHowToPlayPath = pathname === '/games/mythic-reveal/how-to-play'
   const isOdysseyLorePath = pathname === '/odyssey'
+  const isTheOdysseyPath = pathname === '/the-odyssey'
   const isApologoiPath = pathname === '/odyssey/apologoi'
   const isLotusEatersPath = pathname === '/odyssey/lotus-eaters'
   const isCyclopsPolyphemusPath = pathname === '/odyssey/cyclops-polyphemus'
@@ -686,6 +688,16 @@ function App() {
         }
       }
 
+      if (isTheOdysseyPath) {
+        return {
+          title: 'The Odyssey: Summary, Themes & Legacy | Dice Odysseys',
+          description:
+            "Explore Homer's Odyssey with a clear plot summary, guide to Odysseus, Penelope and Telemachus, major themes, symbols, adventures and literary legacy.",
+          path: '/the-odyssey',
+          imagePath: '/assets/odyssey/epic.jpg',
+        }
+      }
+
       if (isApologoiPath) {
         return {
           title: 'What Are the Apologoi? | Dice Odysseys',
@@ -893,7 +905,7 @@ function App() {
     upsertMetaTag('name', 'robots', robots)
     upsertCanonicalLink(canonicalUrl)
 
-    upsertMetaTag('property', 'og:type', 'website')
+    upsertMetaTag('property', 'og:type', isTheOdysseyPath ? 'article' : 'website')
     upsertMetaTag('property', 'og:site_name', 'Dice Odysseys')
     upsertMetaTag('property', 'og:title', seo.title)
     upsertMetaTag('property', 'og:description', seo.description)
@@ -945,7 +957,13 @@ function App() {
               '@type': 'Organization',
               name: 'AI Sure Tech',
               url: 'https://aisuretech.com/',
+              logo: {
+                '@type': 'ImageObject',
+                url: buildAbsoluteImageUrl(),
+              },
             },
+            datePublished: '2026-07-21',
+            dateModified: '2026-07-21',
             inLanguage: 'en',
           }
         : null,
@@ -965,6 +983,30 @@ function App() {
                 text: item.answer,
               },
             })),
+          }
+        : null,
+    )
+
+    upsertJsonLdScript(
+      'article',
+      isTheOdysseyPath
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: 'The Odyssey: A Journey Home and a Foundation of Western Literature',
+            description: seo.description,
+            image: socialImage,
+            mainEntityOfPage: canonicalUrl,
+            author: {
+              '@type': 'Organization',
+              name: 'Dice Odysseys',
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: 'AI Sure Tech',
+              url: 'https://aisuretech.com/',
+            },
+            inLanguage: 'en',
           }
         : null,
     )
@@ -1012,6 +1054,13 @@ function App() {
         return [
           { name: 'Home', path: '/' },
           { name: 'Odyssey Lore', path: '/odyssey' },
+        ]
+      }
+
+      if (isTheOdysseyPath) {
+        return [
+          { name: 'Home', path: '/' },
+          { name: 'The Odyssey', path: '/the-odyssey' },
         ]
       }
 
@@ -1166,7 +1215,7 @@ function App() {
           }
         : null,
     )
-  }, [isSpaceRaceHowToPlayPath, isVoyageHomeHowToPlayPath, isMythicRevealHowToPlayPath, isOdysseyLorePath, isApologoiPath, isLotusEatersPath, isCyclopsPolyphemusPath, isAeolusAndWindsPath, isLaestrygoniansPath, isCircesIslandPath, isUnderworldTiresiasPath, isSirensScyllaCharybdisPath, isReturnToIthacaPath, isHowToPlayPath, pathname, opponentBioSlug])
+  }, [isSpaceRaceHowToPlayPath, isVoyageHomeHowToPlayPath, isMythicRevealHowToPlayPath, isOdysseyLorePath, isTheOdysseyPath, isApologoiPath, isLotusEatersPath, isCyclopsPolyphemusPath, isAeolusAndWindsPath, isLaestrygoniansPath, isCircesIslandPath, isUnderworldTiresiasPath, isSirensScyllaCharybdisPath, isReturnToIthacaPath, isHowToPlayPath, pathname, opponentBioSlug])
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -3785,6 +3834,15 @@ function App() {
     )
   }
 
+  if (isTheOdysseyPath) {
+    return (
+      <div className="flex min-h-screen flex-col">
+        <TheOdysseyPage />
+        <AppFooter />
+      </div>
+    )
+  }
+
   if (isApologoiPath) {
     return (
       <div className="flex min-h-screen flex-col">
@@ -4669,6 +4727,27 @@ function App() {
                   </Link>
                 </div>
               </article>
+
+              <Link
+                to="/the-odyssey"
+                className="group block overflow-hidden rounded-lg border border-slate-700 bg-slate-900/70 transition-colors hover:border-cyan-400/70"
+              >
+                <img
+                  src="/assets/odyssey/epic.jpg"
+                  alt="The mythic journey of Odysseus"
+                  className="h-24 w-full object-cover opacity-80 transition group-hover:opacity-100"
+                />
+                <div className="p-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-300">Featured guide</p>
+                  <h2 className="mt-1 text-sm font-semibold text-cyan-100">The Odyssey: A Journey Home</h2>
+                  <p className="mt-1 text-xs leading-5 text-slate-300">
+                    Discover the epic&apos;s story, characters, themes, and enduring literary legacy.
+                  </p>
+                  <span className="mt-2 inline-flex text-[11px] font-semibold text-cyan-200 group-hover:underline">
+                    Read the complete guide →
+                  </span>
+                </div>
+              </Link>
             </aside>
           </div>
           <section className="mt-4 rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
